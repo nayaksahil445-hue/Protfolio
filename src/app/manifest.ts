@@ -3,13 +3,13 @@ import { siteConfig } from "@/data/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} - Full Stack Developer & AI Engineer`,
+    name: `${siteConfig.name} — Full Stack Developer & AI Engineer`,
     short_name: siteConfig.name,
     description: siteConfig.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#0A0E1A",
-    theme_color: "#0A0E1A",
+    background_color: "#0D0B0E",
+    theme_color: "#0D0B0E",
     orientation: "portrait",
     categories: ["portfolio", "technology", "development", "education"],
     icons: [

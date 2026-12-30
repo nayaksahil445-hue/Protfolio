@@ -49,6 +49,7 @@ export const metadata: Metadata = {
   keywords: [
     "Sahil Nayak",
     "Sahil Nayak Developer",
+    "Sahil Nayak Portfolio",
     "Sahil Nayak LinkedIn",
     "sahil-nayak-dev",
     "Sahil Nayak Full Stack Developer",
@@ -58,25 +59,27 @@ export const metadata: Metadata = {
     "Sahil Nayak BEC",
     "Sahil Nayak BPUT",
     "Sahil Nayak OSP",
-    "Sahil Nayak Software Engineer",
     "Sahil Nayak Resume",
-    "Full Stack Developer Odisha",
+    "Odisha Service Point",
+    "TechSpire 1.0 Winner",
     "Full Stack Developer Bhubaneswar",
-    "AI Developer India",
-    "React Developer Odisha",
-    "Next.js Developer India",
-    "MERN Stack Developer Bhubaneswar",
-    "Computer Science and Data Science Portfolio",
-    "Odisha Service Point Founder",
-    "BPUT Exhibition 1st Place Winner",
+    "Full Stack Developer Odisha",
+    "AI ML Engineer India",
+    "Next.js React Developer India",
     "Python OpenCV Developer",
-    "Software Engineer Portfolio",
+    "Computer Science Data Science Portfolio",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.linkedinClean }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "technology",
   classification: "Portfolio & Software Engineering",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    email: true,
+    address: true,
+    telephone: true,
+  },
   robots: {
     index: true,
     follow: true,
@@ -94,14 +97,15 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: "Sahil Nayak Portfolio & Tech Space",
-    locale: "en_US",
+    siteName: "Sahil Nayak — Portfolio",
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
     images: [
       {
-        url: `${siteConfig.url}/profile.jpg`,
+        url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} - Full Stack Developer & AI Engineer (LinkedIn: sahil-nayak-dev)`,
+        alt: `${siteConfig.name} — Full Stack Developer & AI Engineer Portfolio`,
       },
     ],
   },
@@ -109,31 +113,29 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [`${siteConfig.url}/profile.jpg`],
+    images: [`${siteConfig.url}/twitter-image`],
     creator: "@sahilnayakdev",
-    site: "@sahilnayakdev",
   },
   alternates: {
-    canonical: siteConfig.url,
+    canonical: "/",
     languages: {
-      "en-US": siteConfig.url,
+      "en-IN": "/",
+      "en-US": "/",
     },
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: [
-      { url: "/profile.jpg", sizes: "180x180", type: "image/jpeg" },
-    ],
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/profile.jpg", sizes: "180x180", type: "image/jpeg" }],
   },
   manifest: "/manifest.webmanifest",
   other: {
     "geo.region": "IN-OR",
     "geo.placename": "Bhubaneswar, Odisha, India",
     "geo.position": "20.2961;85.8245",
-    "ICBM": "20.2961, 85.8245",
-    "format-detection": "telephone=yes, address=yes, email=yes",
+    ICBM: "20.2961, 85.8245",
   },
 };
 
@@ -142,7 +144,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Comprehensive Schema.org JSON-LD structured data for Google Knowledge Graph & Rich Results
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -154,49 +155,67 @@ export default function RootLayout({
         familyName: "Nayak",
         alternateName: [
           "Sahil Nayak Dev",
-          "Sahil Nayak LinkedIn",
+          "sahil-nayak-dev",
           "Sahil Nayak OSP",
-          "nayaksahil445",
+          "nayaksahil445-hue",
         ],
         url: siteConfig.url,
-        image: `${siteConfig.url}/profile.jpg`,
+        image: [
+          `${siteConfig.url}/hero-portrait.png`,
+          `${siteConfig.url}/profile.jpg`,
+        ],
         sameAs: [
-          siteConfig.linkedin,
           siteConfig.linkedinClean,
           siteConfig.github,
           "https://github.com/nayaksahil445-hue",
         ],
         jobTitle: "Full Stack Developer & AI Engineer",
         description: siteConfig.description,
-        email: siteConfig.email,
+        email: `mailto:${siteConfig.email}`,
         telephone: siteConfig.phone,
-        nationality: "Indian",
+        nationality: {
+          "@type": "Country",
+          name: "India",
+        },
+        knowsLanguage: ["English", "Hindi", "Odia"],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Bhubaneswar",
           addressRegion: "Odisha",
           postalCode: "751001",
-          addressCountry: "India",
+          addressCountry: "IN",
         },
         knowsAbout: [
           "Full Stack Web Development",
-          "Artificial Intelligence & Machine Learning",
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Computer Vision",
           "Next.js",
           "React.js",
           "TypeScript",
           "JavaScript",
           "Python",
-          "OpenCV & Computer Vision",
-          "MERN Stack",
+          "Java",
+          "C Programming",
+          "OpenCV",
           "Node.js",
           "Express.js",
           "FastAPI",
           "MySQL",
           "SQLite",
-          "Tailwind CSS",
+          "MongoDB",
           "Docker",
-          "Cloud Deployment",
+          "Vercel",
         ],
+        hasOccupation: {
+          "@type": "Occupation",
+          name: "Full Stack Developer & AI Engineer",
+          occupationLocation: {
+            "@type": "City",
+            name: "Bhubaneswar, Odisha, India",
+          },
+          skills: "React, Next.js, Node.js, Python, OpenCV, MySQL, Machine Learning",
+        },
         worksFor: {
           "@type": "Organization",
           name: "Odisha Service Point (OSP)",
@@ -204,12 +223,12 @@ export default function RootLayout({
         },
         alumniOf: [
           {
-            "@type": "EducationalOrganization",
+            "@type": "CollegeOrUniversity",
             name: "Bhubaneswar Engineering College (BEC)",
             url: "http://becbbsr.ac.in/",
           },
           {
-            "@type": "EducationalOrganization",
+            "@type": "CollegeOrUniversity",
             name: "Biju Patnaik University of Technology (BPUT)",
             url: "https://www.bput.ac.in/",
           },
@@ -219,32 +238,56 @@ export default function RootLayout({
             url: "https://nielit.gov.in/",
           },
         ],
+        hasCredential: [
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "AI & Machine Learning Internship Certificate",
+            recognizedBy: {
+              "@type": "Organization",
+              name: "Central Tool & Training Center (CTTC), Govt. of India",
+            },
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "Full-Stack Web Development Certification",
+            recognizedBy: { "@type": "Organization", name: "Apna College" },
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "Front-End Development Certification",
+            recognizedBy: { "@type": "Organization", name: "Meta (Coursera)" },
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "Responsive Web Design Certification",
+            recognizedBy: { "@type": "Organization", name: "freeCodeCamp" },
+          },
+        ],
         award: [
-          "1st Place - BPUT Project Exhibition 2025 (SDG-focused OSP platform)",
-          "Winner - TECHSPIRE 1.0 Hackathon (NIT BBSR, Team Alpha Coders, Tourism Tech theme)",
+          "1st Place — BPUT Project Exhibition 2025 (Odisha Service Point)",
+          "Winner — TECHSPIRE 1.0 Hackathon (NIT Bhubaneswar, Team Alpha Coders)",
+          "2nd Place — College-Level Coding Competition 2024 (BEC)",
         ],
       },
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         url: siteConfig.url,
-        name: "Sahil Nayak Dev Portfolio",
+        name: "Sahil Nayak — Portfolio",
         description: siteConfig.description,
-        publisher: {
-          "@id": `${siteConfig.url}/#person`,
-        },
-        inLanguage: "en-US",
+        publisher: { "@id": `${siteConfig.url}/#person` },
+        inLanguage: "en-IN",
       },
       {
         "@type": "ProfilePage",
         "@id": `${siteConfig.url}/#profilepage`,
         url: siteConfig.url,
-        name: `${siteConfig.name} - Full Stack Developer & AI Engineer Portfolio`,
-        mainEntity: {
-          "@id": `${siteConfig.url}/#person`,
-        },
+        name: siteConfig.title,
+        description: siteConfig.description,
+        mainEntity: { "@id": `${siteConfig.url}/#person` },
         dateCreated: "2025-01-01T00:00:00Z",
-        dateModified: "2026-03-01T00:00:00Z",
+        dateModified: "2026-12-30T00:00:00Z",
+        inLanguage: "en-IN",
       },
       {
         "@type": "ItemList",
@@ -259,11 +302,14 @@ export default function RootLayout({
             description: p.description,
             applicationCategory: "WebApplication",
             operatingSystem: "Web Browser",
-            author: {
-              "@id": `${siteConfig.url}/#person`,
+            author: { "@id": `${siteConfig.url}/#person` },
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "INR",
             },
             ...(p.liveUrl ? { url: p.liveUrl } : {}),
-            ...(p.githubUrl ? { downloadUrl: p.githubUrl } : {}),
+            ...(p.githubUrl ? { codeRepository: p.githubUrl } : {}),
           },
         })),
       },
@@ -271,30 +317,13 @@ export default function RootLayout({
         "@type": "BreadcrumbList",
         "@id": `${siteConfig.url}/#breadcrumbs`,
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteConfig.url,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "About Sahil Nayak",
-            item: `${siteConfig.url}/#about`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "Projects",
-            item: `${siteConfig.url}/#projects`,
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            name: "Contact",
-            item: `${siteConfig.url}/#contact`,
-          },
+          { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
+          { "@type": "ListItem", position: 2, name: "About", item: `${siteConfig.url}/#about` },
+          { "@type": "ListItem", position: 3, name: "Internships", item: `${siteConfig.url}/#experience` },
+          { "@type": "ListItem", position: 4, name: "Work", item: `${siteConfig.url}/#work` },
+          { "@type": "ListItem", position: 5, name: "Skills", item: `${siteConfig.url}/#skills` },
+          { "@type": "ListItem", position: 6, name: "Journey", item: `${siteConfig.url}/#journey` },
+          { "@type": "ListItem", position: 7, name: "Contact", item: `${siteConfig.url}/#contact` },
         ],
       },
     ],
@@ -303,10 +332,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <head>
-        <link rel="me" href={siteConfig.linkedin} />
         <link rel="me" href={siteConfig.linkedinClean} />
         <link rel="me" href={siteConfig.github} />
-        <link rel="canonical" href={siteConfig.url} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

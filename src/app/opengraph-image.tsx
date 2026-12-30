@@ -3,7 +3,7 @@ import { siteConfig } from "@/data/site-config";
 
 export const runtime = "edge";
 
-export const alt = `${siteConfig.name} - Full Stack Developer & AI Engineer Portfolio`;
+export const alt = `${siteConfig.name} — Full Stack Developer & AI Engineer Portfolio`;
 export const size = {
   width: 1200,
   height: 630,
@@ -20,27 +20,44 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "60px 80px",
-          backgroundColor: "#0A0E1A",
+          padding: "56px 72px",
+          backgroundColor: "#0D0B0E",
           backgroundImage:
-            "radial-gradient(circle at 15% 20%, rgba(67, 97, 238, 0.35) 0%, transparent 50%), radial-gradient(circle at 85% 80%, rgba(0, 230, 118, 0.25) 0%, transparent 50%)",
-          color: "#F1F1F1",
+            "radial-gradient(circle at 70% 42%, rgba(240, 78, 55, 0.28) 0%, rgba(160, 34, 24, 0.08) 45%, transparent 72%)",
+          color: "#F7F2EF",
           fontFamily: "system-ui, -apple-system, sans-serif",
           position: "relative",
         }}
       >
-        {/* Subtle grid border frame */}
+        {/* Subtle outer frame */}
         <div
           style={{
             position: "absolute",
-            inset: "24px",
-            border: "1px solid rgba(67, 97, 238, 0.3)",
+            inset: "22px",
+            border: "1px solid rgba(255, 255, 255, 0.09)",
             borderRadius: "24px",
-            pointerEvents: "none",
+            display: "flex",
           }}
         />
 
-        {/* Top Header Row */}
+        {/* Giant faded background wordmark */}
+        <div
+          style={{
+            position: "absolute",
+            right: "36px",
+            top: "120px",
+            fontSize: "210px",
+            fontWeight: 900,
+            letterSpacing: "-6px",
+            color: "rgba(240, 78, 55, 0.14)",
+            lineHeight: 0.9,
+            display: "flex",
+          }}
+        >
+          FOLIO
+        </div>
+
+        {/* Top row */}
         <div
           style={{
             display: "flex",
@@ -56,148 +73,142 @@ export default async function Image() {
               gap: "12px",
               padding: "8px 20px",
               borderRadius: "9999px",
-              backgroundColor: "rgba(67, 97, 238, 0.15)",
-              border: "1px solid rgba(67, 97, 238, 0.4)",
+              backgroundColor: "rgba(240, 78, 55, 0.14)",
+              border: "1px solid rgba(240, 78, 55, 0.45)",
             }}
           >
             <div
               style={{
-                width: "10px",
-                height: "10px",
+                width: "9px",
+                height: "9px",
                 borderRadius: "50%",
-                backgroundColor: "#00E676",
+                backgroundColor: "#22C55E",
               }}
             />
             <span
               style={{
-                fontSize: "18px",
-                fontWeight: 600,
-                color: "#00E676",
-                letterSpacing: "1.5px",
+                fontSize: "15px",
+                fontWeight: 700,
+                color: "#F7F2EF",
+                letterSpacing: "2px",
                 textTransform: "uppercase",
               }}
             >
-              Available For Work & Collaborations
+              Open to Internships &amp; Collabs
             </span>
           </div>
 
           <span
             style={{
-              fontSize: "18px",
-              color: "#A0A0A0",
-              letterSpacing: "2px",
+              fontSize: "15px",
+              color: "#B8ACA7",
+              letterSpacing: "2.5px",
               textTransform: "uppercase",
-              fontWeight: 500,
+              fontWeight: 600,
             }}
           >
-            Bhubaneswar, Odisha, India
+            Bhubaneswar, Odisha
           </span>
         </div>
 
-        {/* Central Content */}
+        {/* Center identity block */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "18px",
-            marginTop: "10px",
+            gap: "14px",
           }}
         >
           <div
             style={{
-              fontSize: "72px",
+              fontSize: "86px",
               fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: "-1.5px",
-              color: "#FFFFFF",
+              lineHeight: 0.95,
+              letterSpacing: "-2px",
               display: "flex",
-              gap: "16px",
+              gap: "18px",
             }}
           >
-            <span>Sahil</span>
-            <span
-              style={{
-                backgroundImage: "linear-gradient(90deg, #4361EE, #00E676)",
-                backgroundClip: "text",
-                color: "transparent",
-              }}
-            >
-              Nayak
-            </span>
+            <span style={{ color: "#F7F2EF" }}>SAHIL</span>
+            <span style={{ color: "#F04E37" }}>NAYAK</span>
           </div>
 
           <div
             style={{
-              fontSize: "30px",
-              fontWeight: 600,
-              color: "#67E8F9",
-              letterSpacing: "0.5px",
+              fontSize: "28px",
+              fontWeight: 700,
+              color: "#FF6A52",
+              letterSpacing: "2px",
+              textTransform: "uppercase",
             }}
           >
-            Full Stack Developer & AI Engineer
+            Full Stack Developer &amp; AI Engineer
           </div>
 
           <div
             style={{
               fontSize: "20px",
-              color: "#A0AEC0",
-              maxWidth: "920px",
+              color: "#B8ACA7",
+              maxWidth: "880px",
               lineHeight: 1.45,
             }}
           >
-            Next.js • React • Python • OpenCV • MERN Stack • Data Science • Founder of Odisha Service Point (OSP)
+            Next.js · React · Node.js · Python · OpenCV · MySQL · Founder of Odisha Service Point (OSP)
           </div>
         </div>
 
-        {/* Bottom Highlights & Social Bar */}
+        {/* Bottom stats / highlights */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingTop: "24px",
-            borderTop: "1px solid rgba(42, 51, 72, 0.8)",
+            paddingTop: "22px",
+            borderTop: "1px solid rgba(255, 255, 255, 0.1)",
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", gap: "16px" }}>
+          <div style={{ display: "flex", gap: "14px" }}>
             <div
               style={{
                 padding: "8px 16px",
-                borderRadius: "12px",
+                borderRadius: "9999px",
                 backgroundColor: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                fontSize: "16px",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                fontSize: "15px",
                 fontWeight: 600,
-                color: "#F1F1F1",
+                color: "#F7F2EF",
+                display: "flex",
               }}
             >
-              🏆 1st Place BPUT Exhibition 2025
+              1st Place · BPUT Exhibition 2025
             </div>
             <div
               style={{
                 padding: "8px 16px",
-                borderRadius: "12px",
+                borderRadius: "9999px",
                 backgroundColor: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                fontSize: "16px",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                fontSize: "15px",
                 fontWeight: 600,
-                color: "#F1F1F1",
+                color: "#F7F2EF",
+                display: "flex",
               }}
             >
-              ⚡ TechSpire 1.0 Winner
+              Winner · TechSpire 1.0 Hackathon
             </div>
           </div>
 
           <div
             style={{
-              fontSize: "18px",
-              fontWeight: 600,
-              color: "#4361EE",
-              letterSpacing: "1px",
+              fontSize: "17px",
+              fontWeight: 700,
+              color: "#F04E37",
+              letterSpacing: "0.5px",
+              display: "flex",
             }}
           >
-            linkedin.com/in/sahil-nayak-dev
+            sahilnayak.dev
           </div>
         </div>
       </div>

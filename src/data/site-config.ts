@@ -1,13 +1,13 @@
 export const siteConfig = {
   name: "Sahil Nayak",
-  title: "Sahil Nayak | Full Stack Developer & AI Engineer | LinkedIn: sahil-nayak-dev",
+  title: "Sahil Nayak — Full Stack Developer & AI Engineer | Odisha",
   description:
-    "Sahil Nayak — Full Stack Developer & AI Engineer based in Bhubaneswar, Odisha. Founder of Odisha Service Point (OSP) & winner of BPUT Project Exhibition. Connect on LinkedIn (linkedin.com/in/sahil-nayak-dev).",
+    "Portfolio of Sahil Nayak, Full Stack Developer & AI Engineer in Bhubaneswar, Odisha. Founder of OSP (1st Place, BPUT 2025) & TechSpire 1.0 Hackathon Winner.",
   url: "https://sahilnayak.dev",
   email: "nayaksahil445@gmail.com",
   phone: "+91 7894838425",
   location: "Bhubaneswar, Odisha, India",
-  linkedin: "https://www.linkedin.com/in/sahil-nayak-dev?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  linkedin: "https://www.linkedin.com/in/sahil-nayak-dev",
   linkedinClean: "https://www.linkedin.com/in/sahil-nayak-dev",
   github: "https://github.com/nayaksahil445-hue/nayaksahil445-hue",
   githubUsername: "nayaksahil445-hue",

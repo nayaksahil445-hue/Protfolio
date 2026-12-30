@@ -10,7 +10,14 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/private/"],
       },
       {
-        userAgent: ["Googlebot", "Bingbot", "Applebot", "DuckDuckBot"],
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "Applebot",
+          "DuckDuckBot",
+          "OAI-SearchBot",
+          "PerplexityBot",
+        ],
         allow: "/",
         disallow: ["/api/", "/private/"],
       },
