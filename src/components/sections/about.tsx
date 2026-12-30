@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import {
+  AmbientCursor,
   BuilderCursor,
   SectionEyebrow,
+  TypedHeadline,
   WireframeBox,
 } from "@/components/ui/canvas-cursor";
 
@@ -36,41 +38,69 @@ export default function AboutSection({ onOpenResume }: AboutSectionProps) {
       <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
         <SectionEyebrow number="01" label="About" className="mb-8" />
 
-        {/* Live collaborating builder cursors */}
+        {/* Collaborative live builders */}
         <BuilderCursor
-          name="Display"
-          color="#EAB308"
-          action="laying out"
-          delay={0.2}
-          startOffset={{ x: -30, y: 40 }}
-          className="absolute left-[18%] top-[44%]"
+          name="Grid"
+          color="#3B82F6"
+          action="blocking out"
+          delay={0.05}
+          startOffset={{ x: -50, y: 20 }}
+          className="absolute left-[42%] top-[10%]"
         />
         <BuilderCursor
           name="Copy"
           color="#A855F7"
-          action="polishing"
-          delay={0.45}
-          startOffset={{ x: 40, y: -26 }}
-          className="absolute right-[10%] top-[18%]"
+          action="adding content"
+          delay={0.35}
+          startOffset={{ x: 48, y: -24 }}
+          className="absolute right-[8%] top-[18%]"
+        />
+
+        {/* Ambient roaming teammates (matches frames 00:09–00:11) */}
+        <AmbientCursor
+          name="Deploy"
+          color="#EAB308"
+          driftX={26}
+          driftY={16}
+          duration={9.5}
+          delay={2.0}
+          className="absolute left-[38%] bottom-[18%]"
+        />
+        <AmbientCursor
+          name="Motion"
+          color="#22C55E"
+          driftX={-24}
+          driftY={20}
+          duration={11}
+          delay={2.2}
+          className="absolute right-[18%] bottom-[12%]"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Heading + Spec Table + Portrait Card */}
+          {/* Left Column: Typed Heading + Spec Table + Portrait Card */}
           <div className="lg:col-span-5 flex flex-col gap-8">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55 }}
+            <TypedHeadline
+              label="Heading"
+              color="#3B82F6"
+              builderName="Display"
+              dims="360 × 96"
+              delay={0.05}
               className="text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-tight leading-[1.12] text-[#F7F2EF]"
             >
               Background &amp;
               <br />
               approach
-            </motion.h2>
+            </TypedHeadline>
 
-            {/* Hairline Metadata Spec Table (matches video frames 00:08–00:09) */}
-            <WireframeBox color="#3B82F6" label="Spec" dims="420 × 210" delay={0.1}>
+            {/* Hairline Metadata Spec Table (matches video frames 00:07–00:09) */}
+            <WireframeBox
+              color="#3B82F6"
+              label="Spec"
+              dims="420 × 210"
+              builderName="Tokens"
+              builderAction="filling in"
+              delay={0.22}
+            >
               <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {specs.map((item) => (
                   <div
@@ -91,9 +121,11 @@ export default function AboutSection({ onOpenResume }: AboutSectionProps) {
             {/* Framed Portrait Card */}
             <WireframeBox
               color="#F04E37"
-              label="Media"
-              dims="4:3"
-              delay={0.2}
+              label="Photo"
+              dims="480 × 360"
+              builderName="Media"
+              builderAction="rendering"
+              delay={0.4}
               className="rounded-2xl"
             >
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/[0.1] bg-[#141015] group">
@@ -123,7 +155,14 @@ export default function AboutSection({ onOpenResume }: AboutSectionProps) {
 
           {/* Right Column: Editorial Statement with Coral Highlights */}
           <div className="lg:col-span-7 flex flex-col justify-center lg:pt-2 gap-8">
-            <WireframeBox color="#A855F7" label="Story" dims="720 × auto" delay={0.15}>
+            <WireframeBox
+              color="#A855F7"
+              label="Intro"
+              dims="720 × 280"
+              builderName="Copy"
+              builderAction="writing"
+              delay={0.28}
+            >
               <p className="text-[1.45rem] sm:text-[1.85rem] lg:text-[2.15rem] leading-[1.32] tracking-[-0.015em] text-[#F7F2EF]/95 font-normal">
                 I&apos;m passionate about{" "}
                 <span className="font-semibold text-[#F04E37]">
@@ -150,35 +189,36 @@ export default function AboutSection({ onOpenResume }: AboutSectionProps) {
               </p>
             </WireframeBox>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="text-sm sm:text-base leading-relaxed text-[#B8ACA7] max-w-[64ch]"
+            <WireframeBox
+              color="#22C55E"
+              label="Body"
+              dims="640 × 120"
+              delay={0.48}
             >
-              I started by mastering core programming in C and Java, then fell
-              in love with shipping real products. I founded{" "}
-              <strong className="text-[#F7F2EF] font-medium">
-                Odisha Service Point (OSP)
-              </strong>{" "}
-              — winning 1st Place at the BPUT Project Exhibition 2025 — and led
-              Team Alpha Coders to victory at the{" "}
-              <strong className="text-[#F7F2EF] font-medium">
-                TechSpire 1.0 Hackathon
-              </strong>{" "}
-              at NIT Bhubaneswar. Certified in AI &amp; ML (CTTC, Govt. of
-              India) and Advanced C (LIT Bhubaneswar), and attended the
-              &ldquo;AI on Wheels&rdquo; seminar at the Siemens Centre of
-              Excellence.
-            </motion.p>
+              <p className="text-sm sm:text-base leading-relaxed text-[#B8ACA7] max-w-[64ch]">
+                I started by mastering core programming in C and Java, then fell
+                in love with shipping real products. I founded{" "}
+                <strong className="text-[#F7F2EF] font-medium">
+                  Odisha Service Point (OSP)
+                </strong>{" "}
+                — winning 1st Place at the BPUT Project Exhibition 2025 — and led
+                Team Alpha Coders to victory at the{" "}
+                <strong className="text-[#F7F2EF] font-medium">
+                  TechSpire 1.0 Hackathon
+                </strong>{" "}
+                at NIT Bhubaneswar. Certified in AI &amp; ML (CTTC, Govt. of
+                India) and Advanced C (LIT Bhubaneswar), and attended the
+                &ldquo;AI on Wheels&rdquo; seminar at the Siemens Centre of
+                Excellence.
+              </p>
+            </WireframeBox>
 
             {/* Clean inline links */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45, delay: 0.35 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.65 }}
               className="flex flex-wrap items-center gap-3 pt-2"
             >
               <button

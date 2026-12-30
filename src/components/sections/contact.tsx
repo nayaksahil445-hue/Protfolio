@@ -18,9 +18,11 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import {
+  AmbientCursor,
   BuilderCursor,
   CursorConstellation,
   SectionEyebrow,
+  TypedHeadline,
   WireframeBox,
 } from "@/components/ui/canvas-cursor";
 
@@ -86,7 +88,6 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
       id="contact"
       className="relative py-24 sm:py-32 bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Keep legacy #resume anchor accessible */}
       <span id="resume" className="absolute -top-24" aria-hidden="true" />
 
       <div
@@ -98,44 +99,64 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
         <BuilderCursor
           name="Signal"
           color="#EAB308"
-          action="listening"
-          delay={0.22}
-          startOffset={{ x: -24, y: 20 }}
-          className="absolute left-[46%] top-[36%]"
+          action="adding content"
+          delay={0.14}
+          startOffset={{ x: -38, y: 20 }}
+          className="absolute left-[46%] top-[34%]"
         />
         <BuilderCursor
           name="Links"
           color="#EC4899"
           action="connecting"
-          delay={0.4}
-          startOffset={{ x: 24, y: 20 }}
+          delay={0.36}
+          startOffset={{ x: 34, y: 20 }}
           className="absolute left-[26%] bottom-[16%]"
+        />
+        <AmbientCursor
+          name="Team"
+          color="#22C55E"
+          driftX={22}
+          driftY={-16}
+          duration={9.5}
+          delay={2.0}
+          className="absolute right-[10%] top-[16%]"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Headline, Quick Action Pills, Social Icons, Visitor Form */}
+          {/* Left Column: Typed Headline, Blueprint Action Pills, Socials, Form */}
           <div className="lg:col-span-7 flex flex-col gap-7">
             <div>
               <SectionEyebrow number="07" label="Contact" className="mb-4" />
-              <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5 }}
+              <TypedHeadline
+                label="Heading"
+                color="#3B82F6"
+                builderName="Display"
+                dims="620 × 168"
+                delay={0.05}
                 className="font-display uppercase text-[clamp(3rem,6.4vw,5.4rem)] leading-[0.9] text-[#F7F2EF]"
               >
                 LET&apos;S BUILD
                 <br />
                 <span className="text-[#F04E37]">SOMETHING SMART.</span>
-              </motion.h2>
-              <p className="mt-4 text-sm sm:text-base text-[#B8ACA7] max-w-[480px] leading-relaxed">
-                I&apos;m open to Full Stack &amp; AI/ML internships, freelance
-                projects, and meaningful collaborations.
-              </p>
+              </TypedHeadline>
+              <WireframeBox color="#A855F7" label="Subtext" dims="480 × 44" delay={0.28}>
+                <p className="mt-4 text-sm sm:text-base text-[#B8ACA7] max-w-[480px] leading-relaxed">
+                  I&apos;m open to Full Stack &amp; AI/ML internships, freelance
+                  projects, and meaningful collaborations.
+                </p>
+              </WireframeBox>
             </div>
 
-            {/* Primary Action Pills (matches video frame 00:33) */}
-            <WireframeBox color="#F04E37" delay={0.1} className="rounded-2xl">
+            {/* Primary Action Pills (matches video frame 00:32) */}
+            <WireframeBox
+              color="#F04E37"
+              label="Actions"
+              dims="640 × 136"
+              builderName="Button"
+              builderAction="filling in"
+              delay={0.24}
+              className="rounded-2xl"
+            >
               <div className="flex flex-col gap-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
@@ -240,8 +261,16 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
               </div>
             </WireframeBox>
 
-            {/* Quick Message Form ("Visiting? Tell me who you are" — matches frame 00:33) */}
-            <WireframeBox color="#A855F7" label="Form" delay={0.18} className="rounded-2xl">
+            {/* Quick Message Form ("Visiting? Tell me who you are" — matches frame 00:32) */}
+            <WireframeBox
+              color="#A855F7"
+              label="Form"
+              dims="640 × 280"
+              builderName="Signal"
+              builderAction="filling in"
+              delay={0.4}
+              className="rounded-2xl"
+            >
               <div className="canvas-card rounded-2xl p-5 sm:p-6">
                 <h3 className="text-sm font-semibold text-[#F7F2EF] mb-4">
                   Visiting? Tell me who you are
@@ -344,7 +373,7 @@ export default function ContactSection({ onOpenResume }: ContactSectionProps) {
             </WireframeBox>
           </div>
 
-          {/* Right Column: Interactive Multiplayer Cursor Sphere (exact match to frames 00:32–00:33) */}
+          {/* Right Column: Interactive Multiplayer Cursor Sphere */}
           <div className="lg:col-span-5 flex items-center justify-center py-6 lg:py-0">
             <CursorConstellation />
           </div>

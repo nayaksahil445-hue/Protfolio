@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import HeroSection from "@/components/sections/hero";
@@ -22,7 +23,7 @@ export default function Home() {
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <CustomCursor />
       <ScrollProgressBar />
 
@@ -52,6 +53,6 @@ export default function Home() {
 
       <Footer />
       <BackToTop />
-    </>
+    </MotionConfig>
   );
 }

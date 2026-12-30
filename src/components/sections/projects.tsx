@@ -12,8 +12,10 @@ import {
 } from "lucide-react";
 import { projects, projectCategories, type Project } from "@/data/projects";
 import {
+  AmbientCursor,
   BuilderCursor,
   SectionEyebrow,
+  TypedHeadline,
   WireframeBox,
 } from "@/components/ui/canvas-cursor";
 
@@ -30,7 +32,6 @@ function ProjectArtwork({ projectId }: { projectId: string }) {
           aria-hidden="true"
           className="absolute inset-0 canvas-grid-subtle opacity-60"
         />
-        {/* Stylized AI vision reticle + telemetry waveform (nod to video frame 00:16) */}
         <div className="relative flex flex-col items-center gap-4">
           <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-xl border border-[#F04E37]/50 bg-[#0D0B0E]/70 flex items-center justify-center">
             <span className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-[#F04E37]" />
@@ -124,7 +125,6 @@ function ProjectArtwork({ projectId }: { projectId: string }) {
         </span>
       </div>
 
-      {/* Stylized itinerary curve */}
       <svg viewBox="0 0 320 110" className="relative w-full h-24 my-1">
         <path
           d="M24 84 C 85 18, 155 96, 224 44 S 276 28, 300 32"
@@ -207,7 +207,6 @@ export default function ProjectsSection() {
       id="work"
       className="relative py-24 sm:py-32 bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Keep legacy #projects anchor working cleanly */}
       <span id="projects" className="absolute -top-24" aria-hidden="true" />
 
       <div
@@ -219,61 +218,104 @@ export default function ProjectsSection() {
         <BuilderCursor
           name="Motion"
           color="#F04E37"
-          action="shipping"
-          delay={0.22}
-          startOffset={{ x: -36, y: 20 }}
+          action="blocking out"
+          delay={0.08}
+          startOffset={{ x: -50, y: 26 }}
           className="absolute left-[44%] top-[8%]"
         />
+        <BuilderCursor
+          name="Cards"
+          color="#22C55E"
+          action="filling in"
+          delay={0.4}
+          startOffset={{ x: 40, y: -20 }}
+          className="absolute right-[12%] top-[36%]"
+        />
 
-        {/* Header Row (matches video frames 00:15–00:17) */}
+        <AmbientCursor
+          name="Theme"
+          color="#EAB308"
+          driftX={26}
+          driftY={-16}
+          duration={10.5}
+          delay={2.0}
+          className="absolute left-[10%] top-[44%]"
+        />
+        <AmbientCursor
+          name="Copy"
+          color="#EC4899"
+          driftX={-22}
+          driftY={18}
+          duration={12}
+          delay={2.4}
+          className="absolute right-[16%] bottom-[10%]"
+        />
+
+        {/* Header Row (matches video frames 00:14–00:16) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
             <SectionEyebrow number="03" label="Work" className="mb-4" />
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5 }}
+            <TypedHeadline
+              label="Heading"
+              color="#3B82F6"
+              builderName="Display"
+              dims="440 × 168"
+              delay={0.05}
               className="font-display uppercase text-[clamp(3rem,6.6vw,5.6rem)] leading-[0.9] text-[#F7F2EF]"
             >
               THINGS I&apos;VE
               <br />
               <span className="text-[#F04E37]">BUILT.</span>
-            </motion.h2>
+            </TypedHeadline>
           </div>
 
-          <div className="flex flex-col items-start lg:items-end gap-4">
-            <p className="text-sm text-[#B8ACA7] max-w-[340px] lg:text-right leading-relaxed">
-              Full-stack platforms, AI computer vision tools, and
-              hackathon-winning web apps — shipped live.
-            </p>
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#161117] border border-white/[0.08]">
-              {projectCategories.map((cat) => {
-                const isSelected = selectedCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(cat);
-                      setActiveIndex(0);
-                    }}
-                    className={`px-3.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                      isSelected
-                        ? "bg-[#F04E37] text-[#F7F2EF]"
-                        : "text-[#B8ACA7] hover:text-[#F7F2EF]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
+          <WireframeBox
+            color="#3B82F6"
+            label="Filter"
+            dims="340 × 96"
+            delay={0.25}
+          >
+            <div className="flex flex-col items-start lg:items-end gap-4">
+              <p className="text-sm text-[#B8ACA7] max-w-[340px] lg:text-right leading-relaxed">
+                Full-stack platforms, AI computer vision tools, and
+                hackathon-winning web apps — shipped live.
+              </p>
+              <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#161117] border border-white/[0.08]">
+                {projectCategories.map((cat) => {
+                  const isSelected = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory(cat);
+                        setActiveIndex(0);
+                      }}
+                      className={`px-3.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                        isSelected
+                          ? "bg-[#F04E37] text-[#F7F2EF]"
+                          : "text-[#B8ACA7] hover:text-[#F7F2EF]"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          </WireframeBox>
         </div>
 
-        {/* Part A: Interactive Center-Spotlight Showcase Carousel (matches frames 00:16–00:19) */}
-        <WireframeBox color="#F04E37" label="Showcase" dims="3 items" delay={0.1} className="rounded-3xl">
+        {/* Part A: Interactive Center-Spotlight Showcase Carousel */}
+        <WireframeBox
+          color="#F04E37"
+          label="Showcase"
+          dims="1240 × 440"
+          builderName="Showcase"
+          builderAction="laying out"
+          delay={0.24}
+          className="rounded-3xl"
+        >
           <div className="relative flex items-center justify-center gap-5 py-6">
             {filtered.map((project, idx) => {
               const isActive = idx === safeIndex;
@@ -326,7 +368,6 @@ export default function ProjectsSection() {
               );
             })}
 
-            {/* Carousel Controls */}
             {filtered.length > 1 && (
               <>
                 <button
@@ -349,7 +390,6 @@ export default function ProjectsSection() {
             )}
           </div>
 
-          {/* Mobile dot indicator */}
           {filtered.length > 1 && (
             <div className="flex items-center justify-center gap-2 mt-2">
               {filtered.map((p, idx) => (
@@ -370,14 +410,8 @@ export default function ProjectsSection() {
         </WireframeBox>
 
         {/* Part B: Giant Metric Strip Cards (exact match to frames 00:20–00:22) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, delay: 0.15 }}
-          className="mt-14 grid grid-cols-1 md:grid-cols-3 border-y border-white/[0.1] divide-y md:divide-y-0 md:divide-x divide-white/[0.1]"
-        >
-          {projects.map((project) => {
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 border-y border-white/[0.1] divide-y md:divide-y-0 md:divide-x divide-white/[0.1]">
+          {projects.map((project, idx) => {
             const meta = metricMeta[project.id] ?? {
               metric: "Live",
               metricSub: project.category,
@@ -385,78 +419,85 @@ export default function ProjectsSection() {
             };
 
             return (
-              <div
+              <WireframeBox
                 key={project.id}
-                className="py-8 md:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-6 group"
+                color={idx === 0 ? "#F04E37" : idx === 1 ? "#EAB308" : "#A855F7"}
+                label={`Metric 0${idx + 1}`}
+                dims="380 × 320"
+                builderName={idx === 1 ? "Metrics" : undefined}
+                builderAction="counting"
+                delay={0.18 + idx * 0.14}
               >
-                <div>
-                  <div className="font-display text-[clamp(3.2rem,5vw,4.4rem)] leading-[0.88] text-[#F7F2EF] group-hover:text-[#F04E37] transition-colors">
-                    {meta.metric}
-                  </div>
-                  <div className="mt-1.5 font-mono text-[11px] text-[#7F726E] pb-5 border-b border-white/[0.08]">
-                    {meta.metricSub}
+                <div className="py-8 md:px-7 first:md:pl-0 last:md:pr-0 h-full flex flex-col justify-between gap-6 group">
+                  <div>
+                    <div className="font-display text-[clamp(3.2rem,5vw,4.4rem)] leading-[0.88] text-[#F7F2EF] group-hover:text-[#F04E37] transition-colors">
+                      {meta.metric}
+                    </div>
+                    <div className="mt-1.5 font-mono text-[11px] text-[#7F726E] pb-5 border-b border-white/[0.08]">
+                      {meta.metricSub}
+                    </div>
+
+                    <h4 className="mt-5 text-base font-semibold text-[#F7F2EF]">
+                      {project.title}
+                    </h4>
+                    <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#B8ACA7]">
+                      {project.longDescription}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mt-4">
+                      {project.techStack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-[#B8ACA7]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <h4 className="mt-5 text-base font-semibold text-[#F7F2EF]">
-                    {project.title}
-                  </h4>
-                  <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#B8ACA7]">
-                    {project.longDescription}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-[#B8ACA7]"
+                  <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F04E37] hover:bg-[#FF5F45] text-[#F7F2EF] text-[11px] font-semibold transition-colors"
                       >
-                        {tech}
-                      </span>
-                    ))}
+                        {meta.ctaLabel}
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setModalProject(project)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F04E37] hover:bg-[#FF5F45] text-[#F7F2EF] text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        {meta.ctaLabel}
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/[0.12] hover:border-[#F04E37]/50 text-[#F7F2EF] text-[11px] font-medium transition-colors"
+                      >
+                        <Github className="w-3.5 h-3.5" />
+                        Code
+                      </a>
+                    )}
                   </div>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F04E37] hover:bg-[#FF5F45] text-[#F7F2EF] text-[11px] font-semibold transition-colors"
-                    >
-                      {meta.ctaLabel}
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setModalProject(project)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F04E37] hover:bg-[#FF5F45] text-[#F7F2EF] text-[11px] font-semibold transition-colors cursor-pointer"
-                    >
-                      {meta.ctaLabel}
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/[0.12] hover:border-[#F04E37]/50 text-[#F7F2EF] text-[11px] font-medium transition-colors"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      Code
-                    </a>
-                  )}
-                </div>
-              </div>
+              </WireframeBox>
             );
           })}
-        </motion.div>
+        </div>
       </div>
 
-      {/* Project Case-Study Detail Modal */}
+      {/* Project Detail Modal */}
       <AnimatePresence>
         {modalProject && (
           <motion.div
@@ -546,7 +587,6 @@ export default function ProjectsSection() {
         )}
       </AnimatePresence>
 
-      {/* Ensure activeProject is referenced cleanly for accessibility / future preview */}
       <span className="sr-only">Active project: {activeProject?.title}</span>
     </section>
   );

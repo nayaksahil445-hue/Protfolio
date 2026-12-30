@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import {
+  AmbientCursor,
   BuilderCursor,
   SectionEyebrow,
+  TypedHeadline,
   WireframeBox,
 } from "@/components/ui/canvas-cursor";
 
@@ -14,6 +16,7 @@ const milestones = [
     desc: "Graduated with 81.67%. Mastered C, C++, Java, web fundamentals, DBMS, and computer networking.",
     tag: "Foundation",
     color: "#3B82F6",
+    builder: "Content",
     nodeY: 132,
   },
   {
@@ -22,6 +25,7 @@ const milestones = [
     desc: "Joined Bhubaneswar Engineering College (BPUT). Maintaining 8.00 / 10.0 CGPA focused on Full Stack & ML.",
     tag: "BEC · BPUT",
     color: "#A855F7",
+    builder: "Copy",
     nodeY: 98,
   },
   {
@@ -30,6 +34,7 @@ const milestones = [
     desc: "Completed Advanced C internship at LIT Bhubaneswar and placed 2nd in College Coding Competition.",
     tag: "Systems",
     color: "#EAB308",
+    builder: "Theme",
     nodeY: 108,
   },
   {
@@ -38,6 +43,7 @@ const milestones = [
     desc: "Won 1st Place with OSP, TechSpire 1.0 Hackathon with Team Alpha Coders, & AI/ML Intern at CTTC (Govt. of India).",
     tag: "Breakout",
     color: "#F04E37",
+    builder: "Motion",
     nodeY: 54,
   },
   {
@@ -46,6 +52,7 @@ const milestones = [
     desc: "Building scalable full-stack & AI systems. Ready for software engineering & AI/ML internships and roles.",
     tag: "Now",
     color: "#22C55E",
+    builder: "Deploy",
     nodeY: 26,
   },
 ];
@@ -73,7 +80,6 @@ export default function EducationSection() {
       id="journey"
       className="relative py-24 sm:py-32 bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Keep legacy #education anchor working */}
       <span id="education" className="absolute -top-24" aria-hidden="true" />
 
       <div
@@ -86,49 +92,63 @@ export default function EducationSection() {
           name="Path"
           color="#F04E37"
           action="drawing"
-          delay={0.2}
-          startOffset={{ x: -30, y: 20 }}
+          delay={0.12}
+          startOffset={{ x: -44, y: 20 }}
           className="absolute left-[38%] top-[24%]"
         />
-        <BuilderCursor
+        <AmbientCursor
           name="Deploy"
           color="#22C55E"
-          action="shipping"
-          delay={0.5}
-          startOffset={{ x: 26, y: 26 }}
+          driftX={26}
+          driftY={14}
+          duration={9.5}
+          delay={2.0}
           className="absolute right-[10%] top-[68%]"
         />
+        <AmbientCursor
+          name="Metrics"
+          color="#EAB308"
+          driftX={-20}
+          driftY={18}
+          duration={11}
+          delay={2.4}
+          className="absolute left-[18%] bottom-[22%]"
+        />
 
-        {/* Header Row (matches video frame 00:29) */}
+        {/* Header Row (matches video frames 00:27–00:29) */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <SectionEyebrow number="06" label="Journey & Education" className="mb-4" />
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5 }}
+            <TypedHeadline
+              label="Heading"
+              color="#3B82F6"
+              builderName="Display"
+              dims="380 × 168"
+              delay={0.05}
               className="font-display uppercase text-[clamp(3rem,6.6vw,5.6rem)] leading-[0.9] text-[#F7F2EF]"
             >
               MY
               <br />
               <span className="text-[#F04E37]">JOURNEY.</span>
-            </motion.h2>
+            </TypedHeadline>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="text-sm sm:text-base text-[#B8ACA7] max-w-[340px] lg:text-right leading-relaxed"
+          <WireframeBox
+            color="#3B82F6"
+            label="Subtext"
+            dims="340 × 56"
+            builderName="Copy"
+            builderAction="typing"
+            delay={0.28}
           >
-            From my first diploma in IT to winning state-level hackathons and
-            shipping AI-powered apps.
-          </motion.p>
+            <p className="text-sm sm:text-base text-[#B8ACA7] max-w-[340px] lg:text-right leading-relaxed">
+              From my first diploma in IT to winning state-level hackathons and
+              shipping AI-powered apps.
+            </p>
+          </WireframeBox>
         </div>
 
-        {/* Signature Glowing Crimson Bezier Wave SVG (exact nod to video frame 00:29) */}
+        {/* Signature Glowing Crimson Bezier Wave SVG (exact match to video frames 00:27–00:29) */}
         <div className="hidden lg:block relative w-full h-[160px] mb-2">
           <svg
             viewBox="0 0 1200 160"
@@ -151,20 +171,18 @@ export default function EducationSection() {
               </filter>
             </defs>
 
-            {/* Glowing animated wave path */}
             <motion.path
               d="M 100 132 C 200 124, 240 100, 350 98 C 460 96, 510 112, 600 108 C 690 104, 740 58, 850 54 C 960 50, 1020 30, 1100 26"
               stroke="url(#journeyLineGrad)"
               strokeWidth="3"
               strokeLinecap="round"
               filter="url(#glowLine)"
-              initial={{ pathLength: 0, opacity: 0.2 }}
+              initial={{ pathLength: 0, opacity: 0.25 }}
               whileInView={{ pathLength: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 1.55, ease: [0.22, 1, 0.36, 1] }}
             />
 
-            {/* Milestone dots seated on the curve */}
             {milestones.map((m, i) => {
               const cx = 100 + i * 250;
               return (
@@ -172,8 +190,8 @@ export default function EducationSection() {
                   key={m.year}
                   initial={{ scale: 0, opacity: 0 }}
                   whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: 0.25 + i * 0.16 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: 0.25 + i * 0.18 }}
                   style={{ transformOrigin: `${cx}px ${m.nodeY}px` }}
                 >
                   <circle
@@ -197,13 +215,17 @@ export default function EducationSection() {
           </svg>
         </div>
 
-        {/* 5 Milestone Cards */}
+        {/* 5 Milestone Blueprint Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {milestones.map((m, idx) => (
             <WireframeBox
               key={m.year}
               color={m.color}
-              delay={idx * 0.1}
+              label={m.year}
+              dims="240 × 210"
+              builderName={idx % 2 === 1 || idx === 4 ? m.builder : undefined}
+              builderAction="filling in"
+              delay={0.18 + idx * 0.14}
               className="rounded-2xl h-full"
             >
               <article className="canvas-card h-full rounded-2xl p-5 flex flex-col justify-between gap-4 relative group">
@@ -234,8 +256,26 @@ export default function EducationSection() {
         </div>
       </div>
 
-      {/* Infinite Tech Marquee Ticker (exact match to video frame 00:31) */}
+      {/* Infinite Tech Marquee Ticker with ambient cursors (matches frame 00:30) */}
       <div className="relative z-10 mt-20 border-y border-white/[0.08] bg-[#110D12]/80 py-5 overflow-hidden">
+        <AmbientCursor
+          name="Tokens"
+          color="#22C55E"
+          driftX={30}
+          driftY={-6}
+          duration={8}
+          delay={0.8}
+          className="absolute left-[18%] top-2"
+        />
+        <AmbientCursor
+          name="Grid"
+          color="#A855F7"
+          driftX={-28}
+          driftY={6}
+          duration={9.5}
+          delay={1.2}
+          className="absolute right-[22%] bottom-2"
+        />
         <div className="animate-marquee flex items-center gap-8 whitespace-nowrap">
           {[...marqueeTech, ...marqueeTech].map((tech, i) => (
             <span

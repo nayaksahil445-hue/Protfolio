@@ -1,15 +1,15 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
+import { motion } from "framer-motion";
 import { siteConfig } from "@/data/site-config";
-import { BuilderCursor } from "@/components/ui/canvas-cursor";
+import { AmbientCursor, BuilderCursor } from "@/components/ui/canvas-cursor";
 
 export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <footer className="relative bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden pt-14 pb-8">
-      {/* Ambient bottom glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[900px] h-[280px] rounded-full bg-[#F04E37]/12 blur-[120px]"
@@ -20,16 +20,31 @@ export default function Footer() {
           name="Footer"
           color="#EAB308"
           action="finishing"
-          delay={0.2}
-          startOffset={{ x: -24, y: 12 }}
+          delay={0.14}
+          startOffset={{ x: -40, y: 12 }}
           className="absolute left-[46%] top-2"
         />
+        <AmbientCursor
+          name="Shipped"
+          color="#22C55E"
+          driftX={26}
+          driftY={-10}
+          duration={10}
+          delay={1.8}
+          className="absolute right-[18%] top-[28%]"
+        />
 
-        {/* Giant Outlined Display Wordmark (exact match to video frames 00:35–00:38) */}
+        {/* Giant Outlined Display Wordmark sweeping left -> right */}
         <div className="select-none text-center py-4 overflow-hidden">
-          <div className="font-display uppercase text-stroke-footer leading-[0.86] tracking-[0.015em] text-[clamp(3.3rem,14.2vw,14rem)] whitespace-nowrap">
+          <motion.div
+            initial={{ clipPath: "inset(0 100% 0 0)", opacity: 0.4 }}
+            whileInView={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1.25, ease: [0.32, 0.72, 0, 1] }}
+            className="font-display uppercase text-stroke-footer leading-[0.86] tracking-[0.015em] text-[clamp(3.3rem,14.2vw,14rem)] whitespace-nowrap"
+          >
             {siteConfig.name}
-          </div>
+          </motion.div>
         </div>
 
         {/* Minimal Footer Bottom Bar */}
