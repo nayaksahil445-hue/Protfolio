@@ -14,6 +14,7 @@ export const siteConfig = {
   whatsapp: "https://wa.me/917894838425",
   resumePath: "/resume.pdf",
   profileImage: "/profile.jpg",
+  heroImage: "/hero-portrait.png",
   roles: [
     "Full Stack Developer",
     "AI Developer",
@@ -26,11 +27,8 @@ export const siteConfig = {
 export const navLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#work", label: "Work" },
   { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
-  { href: "#certifications", label: "Certifications" },
-  { href: "#resume", label: "Resume" },
+  { href: "#journey", label: "Journey" },
   { href: "#contact", label: "Contact" },
 ];

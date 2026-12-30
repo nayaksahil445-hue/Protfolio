@@ -1,99 +1,180 @@
 "use client";
 
-import { experiences } from "@/data/experience";
 import { motion } from "framer-motion";
-import GlowCard from "@/components/ui/glow-card";
+import { Award, Trophy, Code2 } from "lucide-react";
+import { experiences } from "@/data/experience";
+import {
+  BuilderCursor,
+  SectionEyebrow,
+  WireframeBox,
+} from "@/components/ui/canvas-cursor";
+
+const internshipTags: Record<string, string[]> = {
+  "cttc-2025": ["Python", "Supervised ML", "Model Eval", "AI Apps"],
+  "lit-2024": ["C", "Pointers", "Data Structures", "Memory"],
+};
 
 export default function ExperienceSection() {
-  return (
-    <section id="experience" className="relative py-24 bg-[#0A0E1A] overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-[20%] right-[-10%] w-[350px] h-[350px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-[30%] left-[-10%] w-[350px] h-[350px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+  const internships = experiences.filter((e) => e.type === "internship");
+  const achievements = experiences.filter(
+    (e) => e.type === "achievement" || e.type === "hackathon"
+  );
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Section Heading */}
-        <div className="text-center mb-20">
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
+  return (
+    <section
+      id="experience"
+      className="relative py-24 sm:py-32 bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden"
+    >
+      {/* Subtle right crimson ember glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 -translate-y-1/2 right-[-8%] w-[520px] h-[520px] rounded-full canvas-glow-coral blur-3xl opacity-65"
+      />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <BuilderCursor
+          name="Theme"
+          color="#EAB308"
+          action="framing"
+          delay={0.18}
+          startOffset={{ x: -30, y: 20 }}
+          className="absolute left-[14%] top-[12%]"
+        />
+        <BuilderCursor
+          name="Grid"
+          color="#3B82F6"
+          action="aligning"
+          delay={0.4}
+          startOffset={{ x: 24, y: 36 }}
+          className="absolute right-[26%] top-[68%]"
+        />
+
+        {/* Header Row (matches video frame 00:13) */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <SectionEyebrow number="02" label="Internships" className="mb-4" />
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5 }}
+              className="font-display uppercase text-[clamp(3rem,6.6vw,5.6rem)] leading-[0.9] text-[#F7F2EF]"
+            >
+              MY
+              <br />
+              <span className="text-[#F04E37]">INTERNSHIPS.</span>
+            </motion.h2>
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-extrabold text-white tracking-tight"
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="text-sm sm:text-base text-[#B8ACA7] max-w-[340px] lg:text-right leading-relaxed"
           >
-            My <span className="text-gradient">Journey</span>
-          </motion.h2>
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: "80px" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"
-          />
+            Hands-on engineering experience from Govt. of India AI labs to
+            systems programming in C.
+          </motion.p>
         </div>
 
-        {/* Timeline Layout */}
-        <div className="relative border-l border-primary/20 md:border-l-0 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-[1px] md:before:bg-primary/20 max-w-4xl mx-auto flex flex-col gap-12">
-          {experiences.map((exp, index) => {
-            const isEven = index % 2 === 0;
+        {/* 2-Column Internship Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {internships.map((item, idx) => {
+            const tags = internshipTags[item.id] ?? [];
+            const borderColor = idx === 0 ? "#F04E37" : "#3B82F6";
 
             return (
-              <div
-                key={exp.id}
-                className={`relative flex flex-col md:flex-row items-start md:items-center ${
-                  isEven ? "md:flex-row-reverse" : ""
-                }`}
+              <WireframeBox
+                key={item.id}
+                color={borderColor}
+                label={`Intern 0${idx + 1}`}
+                dims="fill"
+                delay={0.12 * idx}
+                className="rounded-2xl"
               >
-                {/* Left/Right Card Container */}
-                <div className="w-full md:w-1/2 pl-8 md:pl-0 md:px-8">
-                  <motion.div
-                    initial={{ opacity: 0, x: isEven ? 30 : -30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                  >
-                    <GlowCard
-                      className="border border-primary/10 hover:border-primary/30 p-6 flex flex-col gap-3 relative"
-                      glowColor="rgba(99, 102, 241, 0.1)"
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="text-xs font-semibold px-3 py-1 bg-primary/15 border border-primary/25 rounded-full text-primary-light font-mono">
-                          {exp.period}
-                        </span>
-                        <span className="text-xs uppercase text-text-muted font-mono tracking-widest">
-                          {exp.type}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="text-lg md:text-xl font-bold text-white flex items-center gap-2 font-mono">
-                          <span>{exp.icon}</span>
-                          {exp.title}
-                        </h3>
-                        <h4 className="text-sm font-semibold text-accent font-mono mt-1">
-                          {exp.organization}
-                        </h4>
-                      </div>
-                      <p className="text-sm text-text-secondary leading-relaxed">
-                        {exp.description}
-                      </p>
-                    </GlowCard>
-                  </motion.div>
-                </div>
-
-                {/* Timeline Center Point Icon (on desktop) */}
-                <div className="absolute left-[-8px] top-6 md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 z-20">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="w-4 h-4 rounded-full bg-gradient-to-r from-primary to-accent shadow-[0_0_15px_rgba(99,102,241,0.5)] border-2 border-[#050816]"
+                <article className="canvas-card h-full rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6 relative overflow-hidden group">
+                  {/* Subtle top accent line */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[2px] opacity-60 group-hover:opacity-100 transition-opacity"
+                    style={{
+                      background: `linear-gradient(90deg, ${borderColor}, transparent)`,
+                    }}
                   />
+
+                  <div className="flex flex-col gap-3">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F04E37]">
+                          {item.period}
+                        </span>
+                        <h3 className="mt-1.5 text-xl sm:text-2xl font-semibold text-[#F7F2EF] leading-snug group-hover:text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs sm:text-sm text-[#B8ACA7]">
+                          {item.organization}
+                        </p>
+                      </div>
+                      <span className="shrink-0 w-9 h-9 rounded-full border border-white/[0.1] bg-[#0D0B0E] flex items-center justify-center font-mono text-xs text-[#F04E37]">
+                        0{idx + 1}
+                      </span>
+                    </div>
+
+                    <p className="text-sm leading-relaxed text-[#B8ACA7] mt-2">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-white/[0.06]">
+                    {tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-[#D8CCC7]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </WireframeBox>
+            );
+          })}
+        </div>
+
+        {/* Recognition & Hackathon Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden"
+        >
+          {achievements.map((ach, idx) => {
+            const Icon = idx === 0 ? Trophy : idx === 1 ? Award : Code2;
+            return (
+              <div
+                key={ach.id}
+                className="bg-[#110D12] p-5 sm:p-6 flex items-start gap-3.5 hover:bg-[#161118] transition-colors"
+              >
+                <div className="p-2 rounded-lg bg-[#F04E37]/12 border border-[#F04E37]/25 text-[#F04E37] shrink-0">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7F726E]">
+                    {ach.period}
+                  </div>
+                  <h4 className="text-sm font-semibold text-[#F7F2EF] mt-0.5 leading-snug">
+                    {ach.title}
+                  </h4>
+                  <p className="text-xs text-[#B8ACA7] mt-1 leading-relaxed">
+                    {ach.organization}
+                  </p>
                 </div>
               </div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

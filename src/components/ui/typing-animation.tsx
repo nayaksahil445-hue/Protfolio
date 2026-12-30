@@ -40,9 +40,10 @@ export default function TypingAnimation({
           setCurrentText(fullWord.substring(0, currentText.length - 1));
         }, deletingSpeed);
       } else {
-        setIsDeleting(false);
-        // Move to the next word
-        setCurrentWordIndex((prev) => (prev + 1) % words.length);
+        timer = setTimeout(() => {
+          setIsDeleting(false);
+          setCurrentWordIndex((prev) => (prev + 1) % words.length);
+        }, 0);
       }
     }
 

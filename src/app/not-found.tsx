@@ -1,45 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { Home, Sparkles } from "lucide-react";
+import { Home } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#050816] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 bg-radial-[circle_at_center] from-[#6366f1]/10 via-transparent to-transparent pointer-events-none" />
-      <div className="absolute top-[30%] left-[20%] w-[300px] h-[300px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
+    <div className="min-h-screen bg-[#0D0B0E] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 canvas-glow-coral opacity-70"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 canvas-grid-subtle opacity-40"
+      />
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45 }}
         className="relative z-10 flex flex-col items-center max-w-md gap-4"
       >
-        <span className="text-xs font-semibold px-4.5 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary-light font-mono uppercase tracking-widest flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5" />
-          Space Error
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8ACA7]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#F04E37] animate-pulse-coral" />
+          Error · Missing Route
         </span>
 
-        <h1 className="text-8xl md:text-9xl font-black font-mono tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary animate-pulse">
+        <h1 className="font-display text-[clamp(6rem,18vw,10rem)] leading-[0.85] text-[#F04E37] drop-shadow-[0_12px_40px_rgba(240,78,55,0.3)]">
           404
         </h1>
 
-        <h2 className="text-xl md:text-2xl font-bold text-white font-mono uppercase tracking-wider mt-2">
-          Page Lost in Orbit
+        <h2 className="font-display uppercase text-2xl sm:text-3xl text-[#F7F2EF] tracking-wide">
+          Page Not Found
         </h2>
 
-        <p className="text-sm md:text-base text-text-secondary leading-relaxed mb-6 font-mono">
-          The coordinates you entered did not resolve to a valid destination. Let's get you back on course.
+        <p className="text-sm text-[#B8ACA7] leading-relaxed mb-4">
+          The page you are looking for moved or does not exist. Let&apos;s get
+          you back to the portfolio.
         </p>
 
         <Link
           href="/"
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-mono text-sm font-semibold rounded-xl shadow-lg shadow-primary/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          aria-label="Navigate back to homepage"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F04E37] hover:bg-[#FF5F45] text-[#F7F2EF] text-xs font-semibold transition-all shadow-[0_8px_24px_rgba(240,78,55,0.35)]"
         >
-          <Home className="w-4.5 h-4.5" />
-          Navigate Home
+          <Home className="w-3.5 h-3.5" />
+          Back to Home
         </Link>
       </motion.div>
     </div>

@@ -1,122 +1,158 @@
 "use client";
 
 import { motion } from "framer-motion";
-import GlowCard from "@/components/ui/glow-card";
-import { Award, FileDown, ExternalLink, ShieldCheck } from "lucide-react";
+import { Award, ShieldCheck, FileDown } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
+import {
+  BuilderCursor,
+  SectionEyebrow,
+  WireframeBox,
+} from "@/components/ui/canvas-cursor";
+
+const certificationsData = [
+  {
+    title: "Full-Stack Web Development Certification",
+    issuer: "Apna College",
+    date: "2024",
+    badge: "Certificate of Completion",
+    accent: "#F04E37",
+    skills: ["React", "Node.js", "Express.js", "MongoDB", "SQL"],
+  },
+  {
+    title: "Data Structures & Algorithms in Java",
+    issuer: "Apna College",
+    date: "2024",
+    badge: "Certificate of Excellence",
+    accent: "#A855F7",
+    skills: ["Java", "DSA", "Problem Solving"],
+  },
+  {
+    title: "Front-End Development Certification",
+    issuer: "Meta · Coursera",
+    date: "2024",
+    badge: "Verified Credential",
+    accent: "#3B82F6",
+    skills: ["HTML5", "CSS3", "JavaScript", "UI"],
+  },
+  {
+    title: "OpenCV Python for Computer Vision",
+    issuer: "Self-Paced / Online",
+    date: "2024",
+    badge: "Project Verified",
+    accent: "#22C55E",
+    skills: ["OpenCV", "Python", "Vision"],
+  },
+  {
+    title: "Responsive Web Design Certification",
+    issuer: "freeCodeCamp",
+    date: "2023",
+    badge: "Verified Credential",
+    accent: "#EAB308",
+    skills: ["HTML5", "CSS3", "Responsive UI"],
+  },
+];
 
 export default function CertificationsSection() {
-  const certificationsData = [
-    {
-      title: "Full-Stack Web Development Certification",
-      issuer: "Apna College",
-      date: "2024",
-      skills: ["React", "Node.js", "Express.js", "MongoDB", "SQL"],
-    },
-    {
-      title: "Data Structures & Algorithms in Java",
-      issuer: "Apna College",
-      date: "2024",
-      skills: ["Java", "DSA", "Problem Solving"],
-    },
-    {
-      title: "OpenCV Python for Computer Vision",
-      issuer: "Self-Paced / Online",
-      date: "2024",
-      skills: ["OpenCV", "Python", "Image Processing"],
-    },
-    {
-      title: "Responsive Web Design Certification",
-      issuer: "freeCodeCamp",
-      date: "2023",
-      skills: ["HTML5", "CSS3", "Responsive UI"],
-    },
-  ];
-
   return (
-    <section id="certifications" className="relative py-24 bg-[#0A0E1A] overflow-hidden">
-      <div className="absolute bottom-[20%] right-[-10%] w-[300px] h-[300px] bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
+    <section
+      id="certifications"
+      className="relative py-24 sm:py-32 bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-[-10%] w-[460px] h-[460px] rounded-full canvas-glow-coral blur-3xl opacity-50"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-extrabold text-white tracking-tight"
-          >
-            My <span className="text-gradient">Certifications</span>
-          </motion.h2>
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: "80px" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"
-          />
-        </div>
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <BuilderCursor
+          name="Verified"
+          color="#22C55E"
+          action="checking"
+          delay={0.2}
+          startOffset={{ x: -30, y: 20 }}
+          className="absolute right-[10%] top-[22%]"
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {certificationsData.map((cert, idx) => (
-            <motion.div
-              key={idx}
+        {/* Header (matches video frame 00:27) */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <SectionEyebrow number="05" label="Certifications" className="mb-4" />
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5 }}
+              className="font-display uppercase text-[clamp(3rem,6.6vw,5.6rem)] leading-[0.9] text-[#F7F2EF]"
             >
-              <GlowCard
-                className="h-full border border-primary/10 hover:border-primary/30 p-5 flex flex-col justify-between relative group"
-                glowColor="rgba(6, 182, 212, 0.1)"
-              >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <div className="p-2.5 bg-card border border-primary/10 rounded-xl text-accent">
-                      <Award className="w-5 h-5" />
-                    </div>
-                    <span className="text-xs text-text-muted font-mono">{cert.date}</span>
-                  </div>
+              MY
+              <br />
+              <span className="text-[#F04E37]">CERTIFICATIONS.</span>
+            </motion.h2>
+          </div>
 
+          <a
+            href={siteConfig.resumePath}
+            download="Sahil_Nayak_Resume.pdf"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#161117] border border-white/[0.12] hover:border-[#F04E37]/50 text-xs font-medium text-[#F7F2EF] transition-colors self-start lg:self-auto"
+          >
+            <FileDown className="w-3.5 h-3.5 text-[#F04E37]" />
+            Download Verified Resume
+          </a>
+        </div>
+
+        {/* Certificate Row Cards (matches frame 00:27) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {certificationsData.map((cert, idx) => (
+            <WireframeBox
+              key={cert.title}
+              color={cert.accent}
+              delay={idx * 0.08}
+              className="rounded-2xl h-full"
+            >
+              <article className="canvas-card h-full rounded-2xl overflow-hidden flex flex-col justify-between group">
+                {/* Stylized minimal certificate preview header */}
+                <div className="relative h-24 p-4 border-b border-white/[0.06] bg-[linear-gradient(135deg,rgba(255,255,255,0.03),rgba(13,11,14,0.9))] flex flex-col justify-between overflow-hidden">
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-6 -top-6 w-20 h-20 rounded-full blur-2xl opacity-35"
+                    style={{ backgroundColor: cert.accent }}
+                  />
+                  <div className="relative flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-[#B8ACA7]">
+                      <Award className="w-3 h-3" style={{ color: cert.accent }} />
+                      {cert.date}
+                    </span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#22C55E]" />
+                  </div>
+                  <div className="relative font-display uppercase text-sm tracking-wide text-[#F7F2EF]/90 truncate">
+                    {cert.badge}
+                  </div>
+                </div>
+
+                {/* Details */}
+                <div className="p-4 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <h3 className="text-base font-bold text-white font-mono leading-snug group-hover:text-accent transition-colors">
+                    <h3 className="text-sm font-semibold text-[#F7F2EF] leading-snug group-hover:text-[#F04E37] transition-colors">
                       {cert.title}
                     </h3>
-                    <span className="text-xs text-primary-light font-mono block mt-1">
+                    <p className="mt-1 font-mono text-[10px] text-[#B8ACA7]">
                       {cert.issuer}
-                    </span>
+                    </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {cert.skills.map((skill) => (
+                  <div className="flex flex-wrap gap-1">
+                    {cert.skills.slice(0, 3).map((skill) => (
                       <span
                         key={skill}
-                        className="text-[10px] bg-card border border-primary/5 px-2 py-0.5 rounded text-text-secondary font-mono"
+                        className="px-1.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] font-mono text-[9px] text-[#B8ACA7]"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-primary/5 flex items-center justify-between">
-                  <span className="text-[10px] uppercase text-text-muted font-mono flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                    Verified
-                  </span>
-
-                  <a
-                    href={siteConfig.resumePath}
-                    download
-                    className="p-1.5 rounded-lg bg-card border border-primary/10 text-text-secondary hover:text-white hover:border-primary/30 transition-all"
-                    title="Download Verification Details"
-                  >
-                    <FileDown className="w-4 h-4" />
-                  </a>
-                </div>
-              </GlowCard>
-            </motion.div>
+              </article>
+            </WireframeBox>
           ))}
         </div>
       </div>

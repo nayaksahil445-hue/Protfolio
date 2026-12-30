@@ -1,16 +1,49 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { siteConfig } from "@/data/site-config";
-import { Mail, Phone, MapPin, Send, MessageSquare, Check, AlertCircle, Linkedin } from "lucide-react";
-import emailjs from "@emailjs/browser";
 import { motion, AnimatePresence } from "framer-motion";
+import emailjs from "@emailjs/browser";
+import {
+  Mail,
+  MessageSquare,
+  Copy,
+  Check,
+  FileText,
+  Linkedin,
+  Github,
+  Phone,
+  Send,
+  AlertCircle,
+  ArrowUpRight,
+} from "lucide-react";
+import { siteConfig } from "@/data/site-config";
+import {
+  BuilderCursor,
+  CursorConstellation,
+  SectionEyebrow,
+  WireframeBox,
+} from "@/components/ui/canvas-cursor";
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  onOpenResume?: () => void;
+}
+
+export default function ContactSection({ onOpenResume }: ContactSectionProps) {
   const formRef = useRef<HTMLFormElement>(null);
+  const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const sendEmail = (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,265 +52,302 @@ export default function ContactSection() {
     setLoading(true);
     setStatus("idle");
 
-    // Initialize EmailJS public key. If the user hasn't configured environment variables,
-    // we'll run a simulated send or show a message.
-    // Replace service_id, template_id, public_key with real credentials if available.
-    // Public Key needs to be initialized.
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_default";
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_default";
+    const serviceId =
+      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "service_default";
+    const templateId =
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "template_default";
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
 
     if (!publicKey) {
-      // Simulate form submission for demonstration since keys aren't in config
       setTimeout(() => {
         setLoading(false);
         setStatus("success");
         formRef.current?.reset();
-      }, 1500);
+      }, 900);
       return;
     }
 
-    emailjs
-      .sendForm(serviceId, templateId, formRef.current, publicKey)
-      .then(
-        () => {
-          setLoading(false);
-          setStatus("success");
-          formRef.current?.reset();
-        },
-        (error) => {
-          setLoading(false);
-          setStatus("error");
-          setErrorMessage(error.text || "Something went wrong. Please try again.");
-        }
-      );
+    emailjs.sendForm(serviceId, templateId, formRef.current, publicKey).then(
+      () => {
+        setLoading(false);
+        setStatus("success");
+        formRef.current?.reset();
+      },
+      (error) => {
+        setLoading(false);
+        setStatus("error");
+        setErrorMessage(error.text || "Something went wrong. Please try again.");
+      }
+    );
   };
 
   return (
-    <section id="contact" className="relative py-24 bg-[#0A0E1A] overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-[30%] left-[-10%] w-[400px] h-[400px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[-10%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+    <section
+      id="contact"
+      className="relative py-24 sm:py-32 bg-[#0D0B0E] border-t border-white/[0.06] overflow-hidden"
+    >
+      {/* Keep legacy #resume anchor accessible */}
+      <span id="resume" className="absolute -top-24" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl font-extrabold text-white tracking-tight"
-          >
-            Get In <span className="text-gradient">Touch</span>
-          </motion.h2>
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: "80px" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full"
-          />
-        </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[20%] left-[-8%] w-[520px] h-[520px] rounded-full canvas-glow-coral blur-3xl opacity-55"
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Column: Contact Cards */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <h3 className="text-2xl font-bold text-white mb-2 font-mono">Let's talk about projects</h3>
-            <p className="text-text-secondary leading-relaxed text-sm md:text-base">
-              Feel free to reach out for collaborations, project inquiries, or job opportunities. I'm always open to discussing new ideas and interesting problems!
-            </p>
+      <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
+        <BuilderCursor
+          name="Signal"
+          color="#EAB308"
+          action="listening"
+          delay={0.22}
+          startOffset={{ x: -24, y: 20 }}
+          className="absolute left-[46%] top-[36%]"
+        />
+        <BuilderCursor
+          name="Links"
+          color="#EC4899"
+          action="connecting"
+          delay={0.4}
+          startOffset={{ x: 24, y: 20 }}
+          className="absolute left-[26%] bottom-[16%]"
+        />
 
-            <div className="flex flex-col gap-4 mt-4">
-              {/* LinkedIn SEO Verified Card */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-card/60 border border-[#4361EE]/30 hover:border-[#4361EE] transition-all shadow-md group">
-                <div className="p-3 bg-[#4361EE]/10 border border-[#4361EE]/30 rounded-lg text-[#4361EE]">
-                  <Linkedin className="w-5 h-5" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <span className="text-xs text-[#00E676] font-mono uppercase tracking-wider block font-semibold">
-                    ✓ Verified LinkedIn Profile
-                  </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Headline, Quick Action Pills, Social Icons, Visitor Form */}
+          <div className="lg:col-span-7 flex flex-col gap-7">
+            <div>
+              <SectionEyebrow number="07" label="Contact" className="mb-4" />
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5 }}
+                className="font-display uppercase text-[clamp(3rem,6.4vw,5.4rem)] leading-[0.9] text-[#F7F2EF]"
+              >
+                LET&apos;S BUILD
+                <br />
+                <span className="text-[#F04E37]">SOMETHING SMART.</span>
+              </motion.h2>
+              <p className="mt-4 text-sm sm:text-base text-[#B8ACA7] max-w-[480px] leading-relaxed">
+                I&apos;m open to Full Stack &amp; AI/ML internships, freelance
+                projects, and meaningful collaborations.
+              </p>
+            </div>
+
+            {/* Primary Action Pills (matches video frame 00:33) */}
+            <WireframeBox color="#F04E37" delay={0.1} className="rounded-2xl">
+              <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <a
-                    href={siteConfig.linkedin}
+                    href={siteConfig.whatsapp}
                     target="_blank"
-                    rel="me noopener noreferrer"
-                    className="text-sm md:text-base text-white hover:text-[#4361EE] font-mono truncate block font-bold"
+                    rel="noopener noreferrer"
+                    className="canvas-card rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 group"
                   >
-                    linkedin.com/in/sahil-nayak-dev
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-9 h-9 rounded-lg bg-[#22C55E]/15 border border-[#22C55E]/30 text-[#22C55E] flex items-center justify-center shrink-0">
+                        <MessageSquare className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[#F7F2EF] group-hover:text-[#F04E37] transition-colors">
+                          Chat on WhatsApp
+                        </div>
+                        <div className="text-[11px] font-mono text-[#7F726E] truncate">
+                          {siteConfig.phone}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#7F726E] group-hover:text-[#F04E37] shrink-0" />
+                  </a>
+
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="canvas-card rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-9 h-9 rounded-lg bg-[#F04E37]/15 border border-[#F04E37]/30 text-[#F04E37] flex items-center justify-center shrink-0">
+                        <Mail className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[#F7F2EF] group-hover:text-[#F04E37] transition-colors">
+                          Send an email
+                        </div>
+                        <div className="text-[11px] font-mono text-[#7F726E] truncate">
+                          {siteConfig.email}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#7F726E] group-hover:text-[#F04E37] shrink-0" />
                   </a>
                 </div>
-              </div>
 
-              {/* Mail Card */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-card/45 border border-primary/10 hover:border-primary/30 transition-all">
-                <div className="p-3 bg-card border border-primary/10 rounded-lg text-accent">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-text-muted font-mono uppercase tracking-wider block">Email Address</span>
-                  <a href={`mailto:${siteConfig.email}`} className="text-sm md:text-base text-white hover:text-accent font-mono">
-                    {siteConfig.email}
-                  </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#161117] border border-white/[0.1] hover:border-[#F04E37]/45 text-xs font-medium text-[#F7F2EF] transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[#22C55E]" />
+                        Email copied!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#B8ACA7]" />
+                        Copy my email
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onOpenResume}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#161117] border border-white/[0.1] hover:border-[#F04E37]/45 text-xs font-medium text-[#F7F2EF] transition-colors cursor-pointer"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#F04E37]" />
+                    Resume
+                  </button>
+
+                  <div className="flex items-center gap-2 ml-auto sm:ml-2">
+                    <a
+                      href={siteConfig.linkedinClean}
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                      aria-label="LinkedIn"
+                      className="w-9 h-9 rounded-full bg-[#161117] border border-white/[0.1] hover:border-[#F04E37] text-[#B8ACA7] hover:text-[#F7F2EF] flex items-center justify-center transition-colors"
+                    >
+                      <Linkedin className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={siteConfig.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                      className="w-9 h-9 rounded-full bg-[#161117] border border-white/[0.1] hover:border-[#F04E37] text-[#B8ACA7] hover:text-[#F7F2EF] flex items-center justify-center transition-colors"
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={`tel:${siteConfig.phone}`}
+                      aria-label="Phone"
+                      className="w-9 h-9 rounded-full bg-[#161117] border border-white/[0.1] hover:border-[#F04E37] text-[#B8ACA7] hover:text-[#F7F2EF] flex items-center justify-center transition-colors"
+                    >
+                      <Phone className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </div>
+            </WireframeBox>
 
-              {/* Phone Card */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-card/45 border border-primary/10 hover:border-primary/30 transition-all">
-                <div className="p-3 bg-card border border-primary/10 rounded-lg text-primary-light">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-text-muted font-mono uppercase tracking-wider block">Phone Number</span>
-                  <a href={`tel:${siteConfig.phone}`} className="text-sm md:text-base text-white hover:text-primary-light font-mono">
-                    {siteConfig.phone}
-                  </a>
-                </div>
+            {/* Quick Message Form ("Visiting? Tell me who you are" — matches frame 00:33) */}
+            <WireframeBox color="#A855F7" label="Form" delay={0.18} className="rounded-2xl">
+              <div className="canvas-card rounded-2xl p-5 sm:p-6">
+                <h3 className="text-sm font-semibold text-[#F7F2EF] mb-4">
+                  Visiting? Tell me who you are
+                </h3>
+                <form ref={formRef} onSubmit={sendEmail} className="flex flex-col gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        htmlFor="user_name"
+                        className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#7F726E] mb-1.5"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        id="user_name"
+                        name="user_name"
+                        type="text"
+                        required
+                        placeholder="Jane Doe"
+                        className="form-input"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="user_email"
+                        className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#7F726E] mb-1.5"
+                      >
+                        Email or company
+                      </label>
+                      <input
+                        id="user_email"
+                        name="user_email"
+                        type="email"
+                        required
+                        placeholder="you@company.com"
+                        className="form-input"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="message"
+                      className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#7F726E] mb-1.5"
+                    >
+                      Message (optional)
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={3}
+                      placeholder="Hi Sahil, would love to connect about..."
+                      className="form-input resize-none"
+                    />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F04E37] hover:bg-[#FF5F45] disabled:opacity-60 text-[#F7F2EF] text-xs font-semibold transition-all cursor-pointer shadow-[0_8px_24px_rgba(240,78,55,0.32)]"
+                    >
+                      {loading ? (
+                        <span className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                      ) : (
+                        <>
+                          Say hi
+                          <Send className="w-3.5 h-3.5" />
+                        </>
+                      )}
+                    </button>
+
+                    <AnimatePresence mode="wait">
+                      {status === "success" && (
+                        <motion.span
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0 }}
+                          className="inline-flex items-center gap-1.5 text-xs text-[#22C55E] font-medium"
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                          Sent! I&apos;ll reply soon.
+                        </motion.span>
+                      )}
+                      {status === "error" && (
+                        <motion.span
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0 }}
+                          className="inline-flex items-center gap-1.5 text-xs text-[#F04E37] font-medium"
+                        >
+                          <AlertCircle className="w-3.5 h-3.5" />
+                          {errorMessage}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </form>
               </div>
-
-              {/* Location Card */}
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-card/45 border border-primary/10 hover:border-primary/30 transition-all">
-                <div className="p-3 bg-card border border-primary/10 rounded-lg text-secondary">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs text-text-muted font-mono uppercase tracking-wider block">Location</span>
-                  <span className="text-sm md:text-base text-white font-mono">{siteConfig.location}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 mt-4">
-              <a
-                href={siteConfig.linkedin}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="w-full sm:flex-1 flex items-center justify-center gap-2 p-3 bg-[#4361EE] hover:bg-[#3451DE] text-white font-mono text-sm font-semibold rounded-xl shadow-lg transition-colors cursor-pointer"
-              >
-                <Linkedin className="w-4.5 h-4.5" />
-                Connect on LinkedIn
-              </a>
-              <a
-                href={siteConfig.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:flex-1 flex items-center justify-center gap-2 p-3 bg-green-600 hover:bg-green-700 text-white font-mono text-sm font-semibold rounded-xl shadow-lg transition-colors cursor-pointer"
-              >
-                <MessageSquare className="w-4.5 h-4.5" />
-                WhatsApp Chat
-              </a>
-            </div>
+            </WireframeBox>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-card/40 border border-primary/10 p-6 md:p-8 rounded-2xl backdrop-blur-sm relative"
-            >
-              <form ref={formRef} onSubmit={sendEmail} className="flex flex-col gap-5">
-                <div>
-                  <label htmlFor="user_name" className="text-xs text-text-muted font-mono uppercase tracking-wider block mb-2">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    name="user_name"
-                    id="user_name"
-                    required
-                    placeholder="Sahil Nayak"
-                    className="form-input"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="user_email" className="text-xs text-text-muted font-mono uppercase tracking-wider block mb-2">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    name="user_email"
-                    id="user_email"
-                    required
-                    placeholder="nayaksahil445@gmail.com"
-                    className="form-input"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="text-xs text-text-muted font-mono uppercase tracking-wider block mb-2">
-                    Your Message
-                  </label>
-                  <textarea
-                    name="message"
-                    id="message"
-                    required
-                    rows={5}
-                    placeholder="Hi Sahil, I would love to collaborate on a project..."
-                    className="form-input resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 p-3.5 bg-gradient-to-r from-primary to-secondary disabled:from-primary/50 disabled:to-secondary/50 text-white font-mono font-bold rounded-xl shadow-lg shadow-primary/25 cursor-pointer disabled:cursor-not-allowed hover:brightness-110 transition-all text-sm uppercase tracking-wider"
-                >
-                  {loading ? (
-                    <div className="w-5 h-5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                  ) : (
-                    <>
-                      Send Message <Send className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-
-                {/* Feedback Alerts */}
-                <AnimatePresence mode="wait">
-                  {status === "success" && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs md:text-sm font-semibold rounded-lg flex items-center gap-2"
-                    >
-                      <Check className="w-4.5 h-4.5 shrink-0" />
-                      Message sent successfully! I will get back to you soon.
-                    </motion.div>
-                  )}
-
-                  {status === "error" && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs md:text-sm font-semibold rounded-lg flex items-center gap-2"
-                    >
-                      <AlertCircle className="w-4.5 h-4.5 shrink-0" />
-                      {errorMessage}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </form>
-            </motion.div>
+          {/* Right Column: Interactive Multiplayer Cursor Sphere (exact match to frames 00:32–00:33) */}
+          <div className="lg:col-span-5 flex items-center justify-center py-6 lg:py-0">
+            <CursorConstellation />
           </div>
-        </div>
-
-        {/* Embedded Map Grid */}
-        <div className="mt-16 rounded-2xl overflow-hidden border border-primary/10 shadow-2xl relative h-[300px]">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119743.68292837335!2d85.73354366633633!3d20.301905333553255!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1909d2d5170aa5%3A0xfc580e2b68b33fa8!2sBhubaneswar%2C%20Odisha!5e0!3m2!1sen!2sin!4v1709000000000!5m2!1sen!2sin"
-            width="100%"
-            height="100%"
-            style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) grayscale(10%)" }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Location Map"
-          />
         </div>
       </div>
     </section>

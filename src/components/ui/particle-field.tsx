@@ -13,8 +13,8 @@ export default function ParticleField() {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let particles: Particle[] = [];
-    let mouse = { x: -9999, y: -9999, radius: 100 };
+    const particles: Particle[] = [];
+    const mouse = { x: -9999, y: -9999, radius: 100 };
 
     class Particle {
       x: number;

@@ -5,59 +5,52 @@ import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import HeroSection from "@/components/sections/hero";
 import AboutSection from "@/components/sections/about";
-import SkillsSection from "@/components/sections/skills";
-import ProjectsSection from "@/components/sections/projects";
 import ExperienceSection from "@/components/sections/experience";
-import EducationSection from "@/components/sections/education";
+import ProjectsSection from "@/components/sections/projects";
+import SkillsSection from "@/components/sections/skills";
 import CertificationsSection from "@/components/sections/certifications";
-import ResumeSection from "@/components/sections/resume";
+import EducationSection from "@/components/sections/education";
 import ContactSection from "@/components/sections/contact";
 import CustomCursor from "@/components/ui/custom-cursor";
 import ScrollProgressBar from "@/components/ui/scroll-progress";
-import LoadingScreen from "@/components/ui/loading-screen";
 import BackToTop from "@/components/ui/back-to-top";
 import CommandPalette from "@/components/ui/command-palette";
+import ResumeModal from "@/components/ui/resume-modal";
 
 export default function Home() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <>
-      {/* Loading Screen */}
-      <LoadingScreen />
-
-      {/* Custom Cursor */}
       <CustomCursor />
-
-      {/* Top Scroll Indicator */}
       <ScrollProgressBar />
 
-      {/* Navigation Header */}
       <Navbar onToggleCommandPalette={() => setCommandPaletteOpen(true)} />
 
-      {/* Command Palette Modal */}
       <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
+        onToggle={() => setCommandPaletteOpen((v) => !v)}
       />
 
-      {/* Main Sections Content */}
-      <main className="flex-1 relative">
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
-        <ProjectsSection />
+      <ResumeModal
+        isOpen={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+      />
+
+      <main className="flex-1 relative z-10">
+        <HeroSection onOpenResume={() => setResumeOpen(true)} />
+        <AboutSection onOpenResume={() => setResumeOpen(true)} />
         <ExperienceSection />
-        <EducationSection />
+        <ProjectsSection />
+        <SkillsSection />
         <CertificationsSection />
-        <ResumeSection />
-        <ContactSection />
+        <EducationSection />
+        <ContactSection onOpenResume={() => setResumeOpen(true)} />
       </main>
 
-      {/* Footer Content */}
       <Footer />
-
-      {/* Scroll-to-Top Toggle Button */}
       <BackToTop />
     </>
   );

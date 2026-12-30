@@ -7,47 +7,50 @@ interface AnimatedCounterProps {
   value: number;
   duration?: number;
   suffix?: string;
+  decimals?: number;
   className?: string;
 }
 
 export default function AnimatedCounter({
   value,
-  duration = 1.5,
+  duration = 1.4,
   suffix = "",
+  decimals = 0,
   className = "",
 }: AnimatedCounterProps) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
   const hasAnimated = useRef(false);
 
   useEffect(() => {
     if (!isInView || hasAnimated.current) return;
+    hasAnimated.current = true;
 
-    let start = 0;
-    const end = value;
-    const totalFrames = Math.min(Math.ceil(duration * 60), 120);
-    const increment = end / totalFrames;
-    let frame = 0;
+    const startTime = performance.now();
+    const durationMs = duration * 1000;
+    let raf = 0;
 
-    const animate = () => {
-      frame++;
-      start += increment;
-      if (frame >= totalFrames) {
-        setCount(end);
-        hasAnimated.current = true;
+    const tick = (now: number) => {
+      const progress = Math.min((now - startTime) / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(value * eased);
+      if (progress < 1) {
+        raf = requestAnimationFrame(tick);
       } else {
-        setCount(Math.floor(start));
-        requestAnimationFrame(animate);
+        setCount(value);
       }
     };
 
-    requestAnimationFrame(animate);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [isInView, value, duration]);
+
+  const formatted = decimals > 0 ? count.toFixed(decimals) : Math.round(count).toString();
 
   return (
     <span ref={ref} className={className}>
-      {count}
+      {formatted}
       {suffix}
     </span>
   );

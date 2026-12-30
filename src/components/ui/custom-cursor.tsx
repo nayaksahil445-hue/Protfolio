@@ -4,121 +4,73 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
-  const [hidden, setHidden] = useState(true);
-  const [hovered, setHovered] = useState(false);
-
+  const [visible, setVisible] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 40, stiffness: 400, mass: 0.4 };
-  const cursorXSpring = useSpring(cursorX, springConfig);
-  const cursorYSpring = useSpring(cursorY, springConfig);
+  const smoothX = useSpring(cursorX, { stiffness: 500, damping: 38 });
+  const smoothY = useSpring(cursorY, { stiffness: 500, damping: 38 });
 
   useEffect(() => {
-    const moveCursor = (e: MouseEvent) => {
+    const mq = window.matchMedia("(pointer: fine)");
+    if (!mq.matches) return;
+
+    const handleMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-      setHidden(false);
+      setVisible(true);
     };
 
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        cursorX.set(e.touches[0].clientX);
-        cursorY.set(e.touches[0].clientY);
-        setHidden(false);
-      }
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        cursorX.set(e.touches[0].clientX);
-        cursorY.set(e.touches[0].clientY);
-        setHidden(false);
-      }
-    };
-
-    const handleTouchEnd = () => {
-      setHidden(true);
-    };
-
-    const handleMouseLeave = () => setHidden(true);
-    const handleMouseEnter = () => setHidden(false);
-
-    window.addEventListener("mousemove", moveCursor);
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
-    document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
-
-    const handleHoverStart = () => setHovered(true);
-    const handleHoverEnd = () => setHovered(false);
-
-    const addHoverListeners = () => {
-      const interactiveElements = document.querySelectorAll(
-        'a, button, input, textarea, [role="button"], .interactive'
+    const handleOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const interactive = target.closest(
+        'a, button, input, textarea, select, [role="button"]'
       );
-      interactiveElements.forEach((el) => {
-        el.addEventListener("mouseenter", handleHoverStart);
-        el.addEventListener("mouseleave", handleHoverEnd);
-        el.addEventListener("touchstart", handleHoverStart, { passive: true });
-        el.addEventListener("touchend", handleHoverEnd, { passive: true });
-        el.addEventListener("touchcancel", handleHoverEnd, { passive: true });
-      });
+      setHovering(Boolean(interactive));
     };
 
-    addHoverListeners();
+    const handleLeave = () => setVisible(false);
 
-    // Re-bind listeners on DOM mutations (like route changes or dynamic components)
-    const observer = new MutationObserver(addHoverListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("mousemove", handleMove, { passive: true });
+    window.addEventListener("mouseover", handleOver, { passive: true });
+    document.addEventListener("mouseleave", handleLeave);
 
     return () => {
-      window.removeEventListener("mousemove", moveCursor);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
-      document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
-      observer.disconnect();
+      window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener("mouseover", handleOver);
+      document.removeEventListener("mouseleave", handleLeave);
     };
   }, [cursorX, cursorY]);
 
-  if (hidden) return null;
+  if (!visible) return null;
 
   return (
-    <>
-      {/* Outer Ring */}
+    <motion.div
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 left-0 z-[9998] hidden md:block"
+      style={{
+        x: smoothX,
+        y: smoothY,
+        translateX: "-50%",
+        translateY: "-50%",
+      }}
+    >
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-primary pointer-events-none z-9999 mix-blend-screen"
-        style={{
-          x: cursorXSpring,
-          y: cursorYSpring,
-          translateX: "-50%",
-          translateY: "-50%",
-          willChange: "transform",
-        }}
         animate={{
-          scale: hovered ? 1.8 : 1,
-          backgroundColor: hovered ? "rgba(99, 102, 241, 0.15)" : "rgba(99, 102, 241, 0)",
-          borderColor: hovered ? "#06B6D4" : "#6366F1",
+          width: hovering ? 34 : 10,
+          height: hovering ? 34 : 10,
+          backgroundColor: hovering
+            ? "rgba(240, 78, 55, 0.14)"
+            : "rgba(240, 78, 55, 0.95)",
+          borderColor: hovering
+            ? "rgba(240, 78, 55, 0.85)"
+            : "rgba(240, 78, 55, 0)",
         }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+        transition={{ duration: 0.16, ease: "easeOut" }}
+        className="rounded-full border shadow-[0_0_16px_rgba(240,78,55,0.45)]"
       />
-      {/* Inner Dot */}
-      <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-accent rounded-full pointer-events-none z-9999"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-          willChange: "transform",
-        }}
-        animate={{
-          scale: hovered ? 0.5 : 1,
-        }}
-      />
-    </>
+    </motion.div>
   );
 }
